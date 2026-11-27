@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Транспорт Рыбницы — демо</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6a737d;--ac:#0b6bcb;--ac2:#e6f0fb;--bd:#e2e5e9;--ok:#1a7f37;--wa:#9a6700;--er:#cf222e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2126;--tx:#e8eaed;--mu:#9aa3ad;--ac:#5aa2f0;--ac2:#1e2f42;--bd:#2c3238;--ok:#4cc26a;--wa:#d9a441;--er:#ff7b72;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1d2126;--tx:#e8eaed;--mu:#9aa3ad;--ac:#5aa2f0;--ac2:#1e2f42;--bd:#2c3238;--ok:#4cc26a;--wa:#d9a441;--er:#ff7b72;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;margin:0;padding:10px 4px;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;width:auto}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:grid;gap:10px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
+select,input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px}
+.chk input{width:auto}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
+.t{font-size:20px;font-weight:700;min-width:62px;font-variant-numeric:tabular-nums}
+.d{flex:1;min-width:0}
+.d b{display:block}
+.d span,.sm{font-size:13px;color:var(--mu)}
+.eta{font-size:13px;color:var(--ok);white-space:nowrap}
+.past{opacity:.45}
+.next{border-color:var(--ac);background:var(--ac2)}
+.wa{color:var(--wa)}
+.empty{text-align:center;color:var(--mu);padding:28px 0}
+.foot{font-size:12px;color:var(--mu);margin-top:18px}
+button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--ac);margin-top:10px;width:100%;cursor:pointer}
+button.pri{background:var(--ac);color:#fff}
+.ok{color:var(--ok);font-size:14px;margin-top:8px}
+.er{color:var(--er);font-size:14px;margin-top:8px}
+.src{display:inline-block;font-size:11px;border:1px solid var(--bd);border-radius:6px;padding:0 5px;margin-top:3px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:8px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:18px;padding:0 6px}
+.hd{display:flex;gap:10px;align-items:center}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);white-space:nowrap}
+.pill.g{background:transparent;border:1px solid var(--ok);color:var(--ok)}
+.pill.r{background:transparent;border:1px solid var(--bd);color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips .pill{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.stops{margin:8px 0 0;font-size:14px;color:var(--mu)}
+.del{width:auto;margin:8px 0 0;padding:6px 10px;font-size:13px;border-color:var(--er);color:var(--er)}
+a{color:var(--ac)}
+.hcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px;cursor:pointer}
+.hcard:active{background:var(--ac2)}
+.hi{font-size:30px}
+h2{font-size:18px;margin:10px 0 4px}
+.back{width:auto;padding:6px 12px;margin:0 0 4px}
+.edt{width:auto;margin:8px 0 0;padding:6px 10px;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl td,.tbl th{border:1px solid var(--bd);padding:4px;text-align:center;white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🚌 Транспорт ПМР</h1>
+<p class="sub">Демо · маршрутки, автобусы и попутчики</p>
+<div class="tabs" id="tabs" hidden>
+  <button data-t="home">🏠</button>
+  <button data-t="city">Город</button>
+  <button data-t="bus">Рейсы</button>
+  <button data-t="ride">Попутчики</button>
+</div>
+
+<section id="p-home">
+  <div class="hcard" data-go="city"><span class="hi">🚐</span><div><b>Городской транспорт</b><div class="sm">Выберите город: маршрутки и троллейбусы, улицы, отправление от конечной, время работы</div></div></div>
+  <div class="hcard" data-go="bus"><span class="hi">🚌</span><div><b>Автобусы и рейсы</b><div class="sm">Из города в город: расписание рейсов, дни, источники</div></div></div>
+  <div class="hcard" data-go="ride"><span class="hi">🚗</span><div><b>Попутчики</b><div class="sm">Объявления водителей: свободные места, багаж, машина. Можно добавить своё</div></div></div>
+</section>
+
+<section id="p-bus" hidden>
+<p class="sub">Рейсы между городами и сёлами. Автовокзал Рыбницы: ул. Вальченко 12/1, тел. 0/555/ 4-14-09, 6:00–21:30.</p>
+<div class="box">
+  <div class="row">
+    <div><label for="f">Откуда</label><select id="f"></select></div>
+    <div><label for="to">Куда</label><select id="to"></select></div>
+  </div>
+  <div><label for="day">День</label><select id="day"></select></div>
+  <label class="chk"><input type="checkbox" id="onlyNext" checked> Только ближайшие (скрыть ушедшие)</label>
+</div>
+<div id="out"></div>
+<button id="chg">Расписание изменилось? Сообщить</button>
+<div id="frm" hidden>
+  <textarea id="msg" rows="3" placeholder="Например: рейс Рыбница – Бендеры 12:00 теперь в 12:20"></textarea>
+  <button id="send">Отправить (в демо никуда не уходит)</button>
+</div>
+<div class="ok" id="thx" hidden>Спасибо! В рабочей версии правка уйдёт на проверку.</div>
+</section>
+
+<section id="p-city" hidden>
+  <div id="cityPick"></div>
+  <div id="cityView" hidden>
+  <button class="back" id="cityBack">← Все города</button>
+  <h2 id="cityName"></h2>
+  <p class="sub" id="cityNote">Городские маршрутки Рыбницы. Расписание отправлений от конечных, улицы и часы работы. Рейсы №25 льготные, 3 раза в день.</p>
+  <div id="cityOut"></div>
+  <div id="cityOther" hidden></div>
+  </div>
+</section>
+
+<section id="p-ride" hidden>
+  <p class="sub">Едешь в другой город и есть свободные места? Выложи объявление. Ищешь машину — смотри список. Объявление можно изменить, а через 3 дня после даты отъезда оно удаляется само. Сейчас объявления хранятся только на этом устройстве; чтобы их видели все, нужна общая база данных.</p>
+  <div class="box">
+    <div class="row">
+      <div><label for="rf">Откуда</label><select id="rf"></select></div>
+      <div><label for="rt">Куда</label><select id="rt"></select></div>
+    </div>
+  </div>
+  <div id="rmsg" class="sm" style="margin-top:8px">Подключаюсь к объявлениям…</div>
+  <div id="rlist"></div>
+  <button class="pri" id="addBtn" hidden>+ Добавить свою поездку</button>
+  <div id="rform" class="box" hidden style="margin-top:10px">
+    <div class="row">
+      <div><label for="af">Откуда</label><input id="af" list="towns" maxlength="40" value="Рыбница"></div>
+      <div><label for="at">Куда</label><input id="at" list="towns" maxlength="40" placeholder="Например, Кишинёв"></div>
+    </div>
+    <datalist id="towns"></datalist>
+    <div><label for="an0">Ваше имя</label><input id="an0" maxlength="30" placeholder="Например, Андрей"></div>
+    <div class="row">
+      <div><label for="cmk">Марка авто</label><input id="cmk" maxlength="25" placeholder="Volkswagen"></div>
+      <div><label for="cmd">Модель</label><input id="cmd" maxlength="25" placeholder="Passat"></div>
+    </div>
+    <div><label for="ccl">Цвет</label><input id="ccl" list="colors" maxlength="20" placeholder="Например, серый"></div>
+    <datalist id="colors"><option value="Белый"><option value="Чёрный"><option value="Серый"><option value="Серебристый"><option value="Синий"><option value="Красный"><option value="Зелёный"><option value="Жёлтый"><option value="Бежевый"><option value="Коричневый"></datalist>
+    <div class="row">
+      <div><label for="ad">Дата</label><input id="ad" type="date"></div>
+      <div><label for="atm">Время выезда</label><input id="atm" type="time"></div>
+    </div>
+    <div class="row">
+      <div><label for="as">Свободных мест</label><select id="as"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+      <div><label for="al">Багаж</label><select id="al"><option>Без багажа</option><option>Небольшая сумка</option><option selected>Есть место в багажнике</option><option>Можно большой груз</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="ap">Цена с человека</label><input id="ap" maxlength="30" placeholder="Например, 150 руб."></div>
+      <div><label for="ac">Телефон или @Telegram</label><input id="ac" maxlength="40" placeholder="+373…"></div>
+    </div>
+    <div><label for="an">Комментарий</label><textarea id="an" rows="2" maxlength="200" placeholder="Где забираю, можно ли с животными и т. д."></textarea></div>
+    <div class="sm">Контакт увидят все, кто открыл эту страницу.</div>
+    <button class="pri" id="pub">Опубликовать</button>
+    <div class="er" id="rerr" hidden></div>
+  </div>
+</section>
+
+<p class="foot">Данные: i-pmr.com (Рыбница, Бендеры, Тирасполь), garanord.md (Кишинёв). Справочно, источники местами расходятся — точное время уточняйте в справочной автовокзала. Демо-версия.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const D={"Пн":1,"Вт":2,"Ср":3,"Чт":4,"Пт":5,"Сб":6,"Вс":0};
+const DN=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const A="*",P1="i-pmr · Рыбница",P2="i-pmr · Бендеры",P3="i-pmr · Тирасполь",P4="garanord.md · Кишинёв",P5="фото расписания в маршрутке";
+const R=[
+["Рыбница","Кишинёв","04.40;06.10;07.15;09.00;10.40;11.50;14.40",A,P1],
+["Рыбница","Кишинёв","14.00;17.30","Вс",P1],
+["Рыбница","Тирасполь","08.00;12.50",A,P1],
+["Рыбница","Бендеры","11.10;12.00;17.30",A,P1],
+["Рыбница","Одесса","06.30",A,P1],
+["Рыбница","Сергеевка","08.50","alt",P1],
+["Рыбница","Солнечное","05.55;10.10",A,P1],
+["Рыбница","Сороки","06.25","Пн,Вт,Чт,Пт,Сб,Вс",P1],
+["Рыбница","Бельцы","08.25;13.10",A,P1],
+["Рыбница","Котовск","06.15;13.35",A,P1],
+["Рыбница","Броштяны","00.05",A,P1],
+["Рыбница","Воронково","05.25;06.00;09.25;11.25;12.30;16.25;18.25",A,P1],
+["Рыбница","Красненькое","05.35;09.00;15.15",A,P1],
+["Рыбница","Колбасное","05.40;14.00",A,P1],
+["Рыбница","Плоть","05.45;13.05",A,P1],
+["Рыбница","Вадатурково","05.50;09.00;13.10;17.00",A,P1],
+["Рыбница","Васильевка","06.00;12.25","Чт,Сб,Вс",P1],
+["Рыбница","М. Молокиш","06.00;13.00","Чт,Сб,Вс",P1],
+["Рыбница","Михайловка","06.00;10.30","Чт,Сб,Вс",P1],
+["Рыбница","Михайловка","18.30",A,P1],
+["Рыбница","Мокра","06.05;12.55;17.00",A,P1],
+["Рыбница","Жура","06.10;12.30",A,P1],
+["Рыбница","Попенки","06.10;13.25",A,P1],
+["Рыбница","Гараба","06.15;13.20",A,P1],
+["Рыбница","Ленино","06.20;13.40",A,P1],
+["Рыбница","Гершуновка","06.20;16.20","Чт,Сб,Вс",P1],
+["Рыбница","Ульма","06.30;10.30;12.30;14.30;17.40",A,P1],
+["Рыбница","Гидирим","06.45;07.30;08.45;10.00;15.00;17.30",A,P1],
+["Рыбница","Выхватинцы","06.50;10.50;15.20",A,P1],
+["Рыбница","Николаев","06.10",A,P1],
+["Рыбница","Слободка","06.20;10.45;14.00",A,P1],
+["Тирасполь","Каменка","08.45;10.55;16.00",A,P1],
+["Тирасполь","Москва","11.40",A,P1],
+["Тирасполь","Минск","14.10","Чт",P1],
+["Каменка","Кишинёв","07.25;17.15",A,P1],
+["Каменка","Тирасполь","07.15;14.35;15.25",A,P1],
+["Каменка","Бендеры","10.05;16.25",A,P1],
+["Бендеры","Каменка","11.55;18.15",A,P1],
+["Бендеры","Киев","20.05",A,P1],
+["Кишинёв","Каменка","10.40",A,P1],
+["Кишинёв","Умань","12.45",A,P1],
+["Кишинёв","Хрустовая","14.50",A,P1],
+["Кишинёв","Вапнярка","15.40",A,P1],
+["Кишинёв","Полтава","21.15",A,P1],
+["Плоть","Кишинёв","09.25",A,P1],
+["Полтава","Кишинёв","06.25",A,P1],
+["Хрустовая","Кишинёв","06.30",A,P1],
+["Вапнярка","Кишинёв","13.00",A,P1],
+["Умань","Кишинёв","15.25",A,P1],
+["Минск","Тирасполь","07.35","Вс",P1],
+["Москва","Тирасполь","13.35","Вт,Ср,Пт,Вс",P1],
+["Бендеры","Рыбница","05.50;06.10;10.40;16.50",A,P2],
+["Бендеры","Рышканы","07.35",A,P2],
+["Бендеры","Каменка","08.25;14.10",A,P2],
+["Бендеры","Ананьев","08.50","Пт,Вс",P2],
+["Тирасполь","Рыбница","12.00;16.20",A,P3],
+["Тирасполь","Рыбница","06.20;06.45;11.15",A,P3,"проходящий из Бендер"],
+["Тирасполь","Вулканешты","05.30",A,P3],
+["Тирасполь","Копчак","05.50",A,P3],
+["Тирасполь","Дубоссары","08.10;12.25",A,P3,"проходящий из Бендер"],
+["Тирасполь","Каменка","09.00;15.15",A,P3,"проходящий из Бендер"],
+["Тирасполь","Ананьев","09.50","Пт,Вс",P3,"проходящий из Бендер"],
+["Тирасполь","Киев","16.45",A,P3,"проходящий из Бендер"],
+["Тирасполь","Одесса","09.30",A,P3,"проходящий из Рыбницы"],
+["Днестровск","Кишинёв","07.50",A,P3],
+["Слободзея","Кишинёв","08.55",A,P3],
+["Дубоссары","Одесса","08.15",A,P3],
+["Одесса","Дубоссары","18.50",A,P3],
+["Одесса","Рыбница","19.50",A,P3],
+["Сочи","Кишинёв","16.10","Пн,Чт,Сб",P3],
+["Кишинёв","Рыбница","11.20;12.25;14.30;18.30",A,P4],
+["Кишинёв","Рыбница","16.30","alt",P4],
+["Кишинёв","Рыбница","09.00","Пт,Сб",P4,"через Дубоссары"],
+["Кишинёв","Пражила","14.40",A,P4],
+["Рыбница","Резина","6.24;7.36;8.48;10.00;11.12;12.24;13.36;14.48;16.00;17.00",A,P5,"маршрутка №11, от почты Рыбницы"],
+["Резина","Рыбница","7.00;8.12;9.24;10.36;11.48;13.00;14.12;15.24;16.30;17.30",A,P5,"маршрутка №11, от центра Резины"]
+];
+const trips=[];
+R.forEach(([f,t,ts,d,src,note])=>ts.split(";").forEach(x=>{const[h,m]=x.split(".").map(Number);
+ trips.push({f,t,h,m,min:h*60+m,src,note,days:d===A?[0,1,2,3,4,5,6]:d==="alt"?null:d.split(",").map(s=>D[s])});}));
+const origins=[...new Set(R.map(r=>r[0]))];
+origins.sort((a,b)=>a==="Рыбница"?-1:b==="Рыбница"?1:a.localeCompare(b,"ru"));
+const towns=[...new Set(R.flatMap(r=>[r[0],r[1]]))].sort((a,b)=>a==="Рыбница"?-1:b==="Рыбница"?1:a.localeCompare(b,"ru"));
+$("f").innerHTML=origins.map(o=>`<option>${o}</option>`).join("");
+$("towns").innerHTML=towns.map(o=>`<option value="${o}">`).join("");
+const now=new Date();
+const opts=[`<option value="0">Сегодня, ${DN[now.getDay()].toLowerCase()}</option>`,`<option value="1">Завтра, ${DN[(now.getDay()+1)%7].toLowerCase()}</option>`];
+for(let i=2;i<7;i++)opts.push(`<option value="${i}">${DN[(now.getDay()+i)%7]}</option>`);
+$("day").innerHTML=opts.join("");
+function fillTo(){
+ const ds=[...new Set(trips.filter(t=>t.f===$("f").value).map(t=>t.t))].sort((a,b)=>a.localeCompare(b,"ru"));
+ $("to").innerHTML='<option value="">Все направления</option>'+ds.map(o=>`<option>${o}</option>`).join("");
+}
+const pad=n=>String(n).padStart(2,"0");
+function render(){
+ const off=+$("day").value, wd=(now.getDay()+off)%7, f=$("f").value, to=$("to").value;
+ const cur=new Date().getHours()*60+new Date().getMinutes();
+ const list=trips.filter(t=>t.f===f&&(!to||t.t===to)&&(t.days===null||t.days.includes(wd))).sort((a,b)=>a.min-b.min);
+ let nextSet=false;
+ const html=list.map(t=>{
+  const past=off===0&&t.min<cur;
+  if(past&&$("onlyNext").checked)return"";
+  let cls="it",eta="";
+  if(off===0&&!past){const d=t.min-cur;eta=d<60?`через ${d} мин`:`через ${Math.floor(d/60)} ч ${d%60} мин`;if(!nextSet){cls+=" next";nextSet=true;}}
+  if(past)cls+=" past";
+  const alt=t.days===null?'<span class="wa">раз в 2 дня — уточняйте дату</span><br>':"";
+  const nt=t.note?`<span>${t.note}</span><br>`:"";
+  return `<div class="${cls}"><div class="t">${pad(t.h)}:${pad(t.m)}</div><div class="d"><b>${t.f} → ${t.t}</b>${alt}${nt}<span class="src">${t.src}</span></div><div class="eta">${eta}</div></div>`;
+ }).join("");
+ $("out").innerHTML=html||'<div class="empty">Рейсов не найдено.<br>Попробуйте другой день или направление.</div>';
+}
+$("f").onchange=()=>{fillTo();render()};
+["to","day","onlyNext"].forEach(i=>$(i).onchange=render);
+$("chg").onclick=()=>{$("frm").hidden=false;$("chg").hidden=true};
+$("send").onclick=()=>{$("frm").hidden=true;$("thx").hidden=false;$("msg").value=""};
+fillTo();render();
+
+/* ---- Городские маршрутки ---- */
+const C=[
+["3", "5:30", "22:30", ["ул. З. Космодемьянской", "ул. Мичурина", "ул. Гвардейская", "ул. Юбилейная", "ул. Победы", "ул. Кирова", "ул. Вальченко", "ул. Горького", "ул. Степная"], "", ["ул. Зои Космодемьянской", "ул. Степная", ["5:27 6:39 7:51 9:03 10:15 11:27 12:39 13:51 15:03 16:15 17:27 18:39", "6:02 7:15 8:26 9:38 - 12:02 13:15 14:26 - 16:50 18:03", "6:51 8:03 9:15 10:27 11:39 12:51 14:03 15:15 16:27 17:39 18:51 20:03 21:15", "7:26 8:38 9:50 11:03 - 13:26 14:38 15:50 17:02 - 19:26 20:38", "7:03 8:15 9:27 10:39 11:51 13:03 14:15 15:27 16:39 17:51 19:03 20:15", "7:38 8:50 10:02 - 12:26 13:38 14:51 - 17:14 18:26 19:38", "7:15 8:27 9:39 10:51 12:03 13:15 14:27 15:39 16:51 18:03 19:15 20:30 21:30 22:30", "7:50 9:03 10:14 11:26 - 13:50 15:02 16:14 17:26 - 19:50 21:00 22:00", "6:15 7:27 8:39 9:51 11:03 12:15 13:27 14:39 15:51 17:03 18:15 19:27", "6:50 8:02 9:14 10:26 - 12:50 14:02 15:15 - 17:38 18:50", "6:27 7:39 8:51 10:03 11:15 12:27 13:39 14:51 16:03 17:15 18:27 19:39 20:45 21:50", "7:02 8:14 9:26 - 11:50 13:02 14:14 15:27 - 17:50 19:02 20:15 21:20"]]],
+["4", "6:45", "19:25", ["ул. Вершигоры", "ул. Севастопольская", "ул. Гвардейская", "ул. Кирова", "ул. Победы", "ул. Юбилейная"], "", ["Молочный комбинат", "ул. Юбилейная", ["7:05 7:45 8:25 9:05 9:45 10:25 11:05 - 12:25 13:05 13:45 14:25 15:05 - 16:25 17:05 17:45 18:25 19:05 19:45", "7:25 8:05 8:45 9:25 10:05 10:45 - 12:05 12:45 13:25 14:05 14:45 - 16:05 16:45 17:25 18:05 - 19:25", "6:45 7:25 8:05 8:45 9:25 10:05 - 11:25 12:05 12:45 13:25 - 15:25 16:05 16:45 17:25 18:05 18:45 19:25", "7:05 7:45 8:25 9:05 9:45 - 11:05 11:45 12:25 13:05 - 14:25 15:45 16:25 17:05 17:45 18:25 19:05"]]],
+["6", "5:45", "22:12", ["ул. Юбилейная", "ул. Победы", "ул. Кирова", "ул. Вальченко", "ул. Первомайская", "с. Ержово"], "", ["ул. Юбилейная", "с. Ержово", ["6:42 7:54 9:06 10:18 11:30 12:42 13:54 15:06 16:18 17:30 18:42 19:54 21:06", "7:18 8:30 9:42 10:54 - 13:18 15:00 15:42 16:54 - 19:18 20:30", "8:00 9:12 10:24 11:36 12:48 14:00 15:12 16:24 17:36 18:48 20:00 21:15", "8:36 9:48 11:00 12:12 - 14:36 15:48 17:00 - 19:24 20:36", "5:42 6:54 8:06 9:18 10:30 11:42 12:54 14:06 15:18 16:30 17:42 18:54", "6:18 7:30 8:42 - 11:06 12:18 13:30 - 15:54 17:06 18:18", "7:06 8:18 9:30 10:42 11:54 13:06 14:18 15:30 16:42 17:54 19:06 20:18 21:30", "7:42 8:54 10:06 - 12:30 13:42 14:54 - 17:18 18:30 19:42 20:54", "6:00 7:12 8:24 9:36 10:48 12:00 13:12 14:24 15:36 16:48 18:00 19:12", "6:36 7:48 9:00 - 11:24 12:36 13:48 - 16:12 17:24 18:36", "7:18 8:30 9:42 10:54 12:06 13:18 14:30 15:42 16:54 18:06 19:18 20:30 21:36", "7:54 9:06 10:18 11:30 - 13:54 15:06 16:18 - 18:42 19:54 21:00", "6:12 7:24 8:36 9:48 11:00 12:12 13:24 14:36 15:48 17:00 18:12 19:24 20:36", "6:48 8:00 9:12 - 11:36 12:48 14:00 - 16:24 17:36 18:48 20:00", "7:30 8:42 9:54 11:06 12:18 13:30 14:42 15:54 17:06 18:18 19:30 20:42 21:45", "8:06 9:18 10:30 - 12:54 14:06 15:18 - 17:42 18:54 20:06 21:15", "6:30 7:42 8:54 10:06 11:18 12:30 13:42 14:54 16:06 17:18 18:30 19:42 20:54", "7:06 8:18 9:30 10:42 - 13:06 14:18 15:06 - 17:54 19:06 20:18", "6:36 7:48 9:00 10:12 11:24 12:36 13:48 15:00 16:12 17:24 18:36 19:48 21:00 22:00", "7:12 8:24 9:36 10:48 12:00 - 14:24 15:36 16:48 - 19:12 20:24 21:30"]]],
+["8", "6:55", "19:55", ["ул. Вершигоры", "ул. Севастопольская", "ул. С. Лазо", "ул. Кирова", "ул. Победы", "ул. Юбилейная"], "", ["Молочный комбинат", "ул. Юбилейная", ["7:15 7:55 8:35 9:15 9:55 10:35 11:15 11:55 12:35 13:15 13:55 14:35 15:15 16:35 17:15 17:55 18:35 19:15 19:55", "7:35 8:15 8:55 9:35 10:15 10:55 - 12:15 12:55 13:35 14:15 14:55 - 16:55 17:35 18:15 18:55 19:35 20:15", "6:55 7:35 8:15 8:55 9:35 10:15 10:55 12:15 12:55 13:35 14:15 14:55 15:35 16:15 16:55 17:35 18:15 18:55 19:35", "7:15 7:55 8:35 9:15 9:55 10:35 - 12:35 13:15 13:55 14:35 - 15:55 16:35 17:15 17:55 18:35 19:15"]]],
+["9", "6:51", "20:03", ["ул. Юбилейная", "ул. Победы", "ул. Кирова", "ул. Вальченко", "ул. Пушкина"], "", ["ул. Юбилейная", "ул. Пушкина", ["6:51 7:39 8:27 9:15 10:03 10:51 11:39 12:27 13:15 14:03 14:51 15:39 16:27 17:15 18:03 18:51 19:39", "7:11 7:59 8:47 9:35 - 11:11 11:59 12:47 13:35 - 15:11 15:59 16:47 17:35 18:23 19:11", "7:15 8:03 8:51 9:39 10:27 11:15 12:03 12:51 13:39 14:27 15:15 16:03 16:51 17:39 18:27 19:15 20:03", "7:35 8:23 9:11 9:59 10:47 - 12:23 13:10 13:59 14:47 - 16:23 17:11 17:59 18:47 19:35"]]],
+["10", "5:30", "22:30", ["ул. Вершигоры", "ул. Севастопольская", "ул. С. Лазо", "ул. Кирова", "ул. Вальченко"], "", ["Молочный комбинат", "Детская поликлиника", ["5:30 6:26 7:22 8:18 9:14 10:10 11:06 12:02 12:58 13:54 15:46 16:42 17:38 18:33 19:30", "5:58 6:54 7:50 8:46 - 10:38 11:34 12:30 13:26 - 16:14 17:10 18:06 19:02", "6:34 7:30 8:26 9:22 10:18 11:14 12:10 13:06 14:02 14:58 15:54 16:50 17:46 18:42 19:35 20:30", "7:02 7:58 8:54 9:50 10:46 - 12:38 13:34 14:30 15:26 - 17:18 18:14 19:10 20:03", "6:50 7:46 8:42 9:38 10:34 11:30 12:26 13:22 14:18 15:14 17:06 18:02 18:58 19:57 20:35 21:35", "7:18 8:14 9:10 10:06 - 11:58 12:54 13:50 14:46 - 17:34 18:30 19:26 - 21:05 22:00", "6:58 7:53 8:50 9:46 10:42 11:38 12:34 13:30 14:26 16:18 17:14 18:10 19:06 20:05 21:10 22:05", "7:26 8:22 9:18 - 11:10 12:06 13:02 13:58 - 16:46 17:42 18:38 - 20:35 21:40", "7:06 8:02 8:58 9:54 10:50 11:46 12:42 13:38 14:34 15:30 16:26 17:22 18:18 19:14 20:15", "7:34 8:30 9:26 10:22 - 12:14 13:10 14:06 15:02 - 16:54 17:50 18:46 19:42"]]],
+["11", "6:24", "17:30", ["Почта г. Рыбница", "Центр г. Резина"], "Рыбница – Резина.", ["Почта г. Рыбница", "Центр г. Резина", ["6:24 7:36 8:48 10:00 11:12 12:24 13:36 14:48 16:00 17:00", "7:00 8:12 9:24 10:36 11:48 13:00 14:12 15:24 16:30 17:30"]]],
+["12", "5:42", "22:30", ["ул. Вершигоры", "ул. Севастопольская", "ул. Гвардейская", "ул. Кирова", "ул. Вальченко"], "", ["Молочный комбинат", "Детская поликлиника", ["5:42 6:38 7:34 8:30 9:26 10:22 11:18 12:14 13:10 14:06 15:02 16:54 17:50 18:46 19:42", "6:10 7:06 8:02 8:58 - 10:50 11:46 12:42 13:38 14:34 - 17:22 18:18 19:14", "6:46 7:42 8:38 9:34 10:30 11:26 12:22 13:18 14:14 15:10 16:06 17:02 17:58 18:54 19:50 20:50", "7:14 8:10 9:06 10:02 - 11:54 12:50 13:46 14:42 15:38 - 17:30 18:26 19:22 20:20", "6:54 7:50 8:46 9:42 10:38 11:34 12:30 13:26 14:22 15:18 17:10 18:06 19:02 20:00 21:00 21:55", "7:22 8:18 9:14 10:10 11:06 - 12:58 13:54 14:50 - 17:38 18:34 19:30 20:30 - 22:20", "7:10 8:06 9:02 9:58 10:54 11:50 12:46 13:42 14:38 15:34 16:30 17:26 18:22 19:18 20:20 21:20 22:20", "7:38 8:34 9:30 10:26 - 12:18 13:14 14:10 - 16:02 16:58 17:54 - 19:46 20:50 21:50", "7:18 8:14 9:10 10:06 11:02 11:58 12:54 13:50 14:46 15:42 16:38 17:34 18:30 19:26 20:30", "7:46 8:42 9:34 10:34 11:30 - 13:22 14:18 15:14 - 17:06 18:02 18:58 19:54"]]],
+["14", "6:42", "21:45", ["ул. Вершигоры", "ул. Севастопольская", "ул. С. Лазо", "ул. Мичурина", "ул. Ленина", "ул. Кирова", "ул. Вальченко"], "", ["Молочный комбинат", "Детская поликлиника", ["6:42 7:38 8:33 9:30 10:27 11:24 12:18 13:14 14:10 15:06 16:58 17:54 18:50 19:45 20:45 21:45", "7:10 8:06 9:02 9:58 - 11:50 12:46 13:42 14:38 - 17:26 18:22 19:18 20:15 21:15", "7:13 8:10 9:06 10:02 10:58 11:54 12:50 13:46 14:42 15:38 17:30 18:26 19:22 20:25 21:30", "7:42 8:38 9:34 10:30 11:26 - 13:18 14:14 15:10 - 17:58 18:54 19:50 20:55"]]],
+["15", "6:30", "21:40", ["ул. Вершигоры", "ул. Севастопольская", "ул. Ленинградская", "ул. Бородинская", "ул. Гвардейская", "ул. Мичурина", "ул. Ленина", "ул. Кирова", "ул. Вальченко"], "", ["Молочный комбинат", "Детская поликлиника", ["6:30 7:26 8:22 9:18 10:10 11:10 12:06 13:02 13:58 14:50 16:46 17:42 18:38 19:34 20:40 21:40", "6:58 7:54 8:50 9:46 - 11:38 12:34 13:30 14:26 - 17:14 18:10 19:06 20:02 21:10", "7:02 7:58 8:54 9:50 10:46 11:38 12:38 13:34 14:30 15:26 17:18 18:14 19:10 20:10 21:10", "7:30 8:26 9:22 10:18 11:14 - 13:06 14:02 14:58 - 17:48 18:46 19:38 20:40"]]],
+["17", "5:55", "19:44", ["ул. Вальченко", "ул. Кирова", "ул. Чернышевского", "с. Ержово", "с. Сарацея"], "", ["Детская поликлиника", "с. Сарацея", ["6:30 7:35 8:56 10:08 11:20 12:32 13:44 14:56 16:08 17:20 18:32 19:44", "7:08 8:19 9:31 - 11:56 13:07 14:19 - 16:44 17:55 19:07", "5:55 7:08 8:20 9:32 10:44 11:56 13:08 14:20 15:32 16:44 17:56 19:08", "6:31 7:44 8:55 10:08 - 12:31 13:43 14:55 - 17:19 18:31"]]],
+["25", "7:05", "14:30", ["ул. Вершигоры", "ул. Гвардейская", "ул. Кирова", "ул. Мицкевича", "ул. Горького", "ул. Вальченко", "ул. Горького", "ул. Степная"], "Маршрут для льготной категории граждан. 3 рейса в день.", null, {"cols": ["Вершигоры (Мол. комбинат)", "О. Кошевого", "Кирова (Поликлиника)", "Вальченко (Круг)", "Степная (Школа №5)", "Степная 1", "Степная 2 (Конечная)"], "trips": [[["7:05", "7:10", "7:16", "7:22", "7:27", "7:30", "7:34"], ["8:05", "8:00", "7:54", "7:48", "7:42", "7:39", "7:36"]], [["9:15", "9:20", "9:26", "9:32", "9:37", "9:41", "9:44"], ["10:15", "10:10", "10:04", "9:58", "9:52", "9:49", "9:46"]], [["13:30", "13:35", "13:41", "13:47", "13:52", "13:55", "13:58"], ["14:30", "14:24", "14:18", "14:12", "14:06", "14:03", "14:00"]]]}]
+];
+const toMin=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+const etaTxt=d=>d<60?`через ${d} мин`:`через ${Math.floor(d/60)} ч ${d%60} мин`;
+function ttHtml(tt,cur){
+ const [na,nb,g]=tt;
+ const c=cur<180?cur+1440:cur;
+ const parse=s=>s.split(" ").filter(x=>x&&x!=="-").map(x=>{let m=toMin(x);if(m<180)m+=1440;return{s:x,m}}).sort((p,q)=>p.m-q.m);
+ const A=parse(g.filter((_,i)=>i%2===0).join(" ")),B=parse(g.filter((_,i)=>i%2===1).join(" "));
+ const blk=(nm,arr)=>{
+  const nx=arr.filter(x=>x.m>=c).slice(0,3);
+  const nxt=nx.length?nx.map(x=>`<b>${x.s}</b> <span class="sm">(${etaTxt(x.m-c)})</span>`).join(" · "):'<span class="sm">на сегодня рейсов больше нет</span>';
+  return `<div style="margin-top:10px"><div class="sm">Отправление от «${nm}»</div><div>${nxt}</div><details><summary class="sm">Все рейсы (${arr.length})</summary><div class="sm" style="line-height:1.9">${arr.map(x=>x.s).join(" · ")}</div></details></div>`;
+ };
+ return blk(na,A)+blk(nb,B);
+}
+function tbHtml(tb,cur){
+ const all=[];
+ tb.trips.forEach((t,i)=>{all.push({m:toMin(t[0][0]),s:t[0][0],l:`${i+1}-й рейс · от «${tb.cols[0]}»`});all.push({m:toMin(t[1][6]),s:t[1][6],l:`${i+1}-й рейс · обратно от «${tb.cols[6]}»`})});
+ const nx=all.filter(x=>x.m>=cur).sort((p,q)=>p.m-q.m).slice(0,3);
+ const nt=nx.length?nx.map(x=>`<div><b>${x.s}</b> <span class="sm">${x.l} (${etaTxt(x.m-cur)})</span></div>`).join(""):'<span class="sm">на сегодня рейсов больше нет</span>';
+ const th=tb.cols.map(c=>`<th>${c}</th>`).join("");
+ const rows=tb.trips.map((t,i)=>`<tr><th>${i+1}-й →</th>${t[0].map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${i+1}-й ←</th>${t[1].map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+ return `<div style="margin-top:10px"><div class="sm">Ближайшие рейсы</div>${nt}<details><summary class="sm">Время по остановкам</summary><div style="overflow-x:auto;margin-top:6px"><table class="tbl"><tr><th></th>${th}</tr>${rows}</table></div></details></div>`;
+}
+function renderCity(){
+ const d=new Date(),cur=d.getHours()*60+d.getMinutes();
+ $("cityOut").innerHTML=C.map(([n,a,b,st,note,tt,tb])=>{
+  if(!st)return `<div class="card"><div class="hd"><span class="num">${n}</span><div><b>Маршрут №${n}</b><div class="sm">Данные пока не добавлены · <a href="https://i-pmr.com/transport/rybnitsa/${n}-marshrut/" target="_blank" rel="noopener">смотреть на i-pmr.com</a></div></div></div></div>`;
+  let pill="";
+  if(a){let s=toMin(a),e=toMin(b);if(e<=s)e+=1440;const on=(cur>=s&&cur<=e)||(cur+1440>=s&&cur+1440<=e);pill=on?'<span class="pill g">ходит сейчас</span>':'<span class="pill r">не ходит</span>';}
+  return `<div class="card"><div class="hd"><span class="num">${n}</span><div style="flex:1"><b>${a?`${a} – ${b}`:"Часы работы не указаны"}</b><div class="sm">ежедневно</div></div>${pill}</div><div class="stops">${st.join(" → ")}</div>${tt?ttHtml(tt,cur):""}${tb?tbHtml(tb,cur):""}${note?`<div class="sm wa" style="margin-top:6px">${note}</div>`:""}</div>`;
+ }).join("");
+}
+renderCity();
+
+/* ---- Вкладки ---- */
+function go(t){
+ ["home","city","bus","ride"].forEach(x=>$("p-"+x).hidden=x!==t);
+ $("tabs").hidden=t==="home";
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+const CITIES=[["Рыбница",1],["Тирасполь",0],["Бендеры",0],["Дубоссары",0],["Григориополь",0],["Каменка",0],["Слободзея",0],["Днестровск",0],["Первомайск",0]];
+$("cityPick").innerHTML="<p class='sub'>Выберите город</p>"+CITIES.map(([n,ok])=>`<div class="hcard" data-city="${n}"><div style="flex:1"><b>${n}</b></div><span class="pill ${ok?"g":"r"}">${ok?"есть данные":"скоро"}</span></div>`).join("");
+document.querySelectorAll("[data-city]").forEach(el=>el.onclick=()=>{
+ const n=el.dataset.city,ok=CITIES.find(c=>c[0]===n)[1];
+ $("cityPick").hidden=true;$("cityView").hidden=false;$("cityName").textContent=n;
+ $("cityOut").hidden=!ok;$("cityNote").hidden=!ok;$("cityOther").hidden=!!ok;
+ if(!ok)$("cityOther").innerHTML=`<div class="card">Расписание города ${n} пока не добавлено в демо. Полные данные: <a href="https://i-pmr.com/transport/" target="_blank" rel="noopener">i-pmr.com/transport</a></div>`;
+ window.scrollTo(0,0);
+});
+$("cityBack").onclick=()=>{$("cityView").hidden=true;$("cityPick").hidden=false};
+
+/* ---- Попутчики ---- */
+let db=null,uid=null,rides=[],loaded=false,editId=null;
+const dtOf=r=>{const[y,m,d]=(r.date||"").split("-").map(Number);const[h,mi]=(r.time||"0:0").split(":").map(Number);return new Date(y,m-1,d,h,mi).getTime()};
+const dayLabel=r=>{const[y,m,d]=r.date.split("-").map(Number);const t=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);const diff=Math.round((t-n)/864e5);return diff===0?"Сегодня":diff===1?"Завтра":`${pad(d)}.${pad(m)}`};
+function contactEl(c){
+ const s=String(c||"").trim();
+ const dig=s.replace(/[^\d+]/g,"");
+ let a;
+ if(/^@[A-Za-z0-9_]{3,}$/.test(s)){a=document.createElement("a");a.href="https://t.me/"+s.slice(1);a.target="_blank";a.rel="noopener";}
+ else if(dig.replace("+","").length>=6){a=document.createElement("a");a.href="tel:"+dig;}
+ else a=document.createElement("span");
+ a.textContent=s;return a;
+}
+function fillRideSel(){
+ const keep=[$("rf").value,$("rt").value];
+ const open=rides.filter(r=>dtOf(r)>=Date.now()-36e5);
+ const fs=[...new Set(open.map(r=>r.from))].sort(),ts=[...new Set(open.map(r=>r.to))].sort();
+ $("rf").innerHTML="";$("rt").innerHTML="";
+ [["rf",fs,"Все"],["rt",ts,"Все"]].forEach(([id,arr,all])=>{
+  const s=$(id);s.add(new Option(all,""));arr.forEach(x=>s.add(new Option(x,x)));
+ });
+ $("rf").value=fs.includes(keep[0])?keep[0]:"";$("rt").value=ts.includes(keep[1])?keep[1]:"";
+}
+function renderRides(){
+ const f=$("rf").value,t=$("rt").value;
+ const list=rides.filter(r=>(dtOf(r)>=Date.now()-36e5||(uid&&r.authorId===uid))&&(!f||r.from===f)&&(!t||r.to===t)).sort((a,b)=>dtOf(a)-dtOf(b));
+ const box=$("rlist");box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="empty">Пока нет объявлений. Добавь первое!</div>';return;}
+ list.forEach(r=>{
+  const c=document.createElement("div");c.className="card";
+  const h=document.createElement("div");h.className="hd";
+  const tm=document.createElement("div");tm.className="t";tm.textContent=r.time;
+  const ti=document.createElement("div");ti.style.flex="1";
+  const b=document.createElement("b");b.textContent=`${r.from} → ${r.to}`;
+  const s=document.createElement("div");s.className="sm";s.textContent=dayLabel(r);
+  ti.append(b,s);h.append(tm,ti);c.append(h);
+  const ch=document.createElement("div");ch.className="chips";
+  [`Мест: ${r.seats}`,`Багаж: ${r.luggage}`,r.price?`Цена: ${r.price}`:""].filter(Boolean).forEach(x=>{const p=document.createElement("span");p.className="pill";p.textContent=x;ch.append(p)});
+  c.append(ch);
+  if(r.name||r.carMake){const dv=document.createElement("div");dv.style.marginTop="8px";dv.textContent="🚗 "+[r.name,[r.carMake,r.carModel,r.carColor].filter(Boolean).join(" ")].filter(Boolean).join(" · ");c.append(dv)}
+  if(r.note){const n=document.createElement("div");n.className="sm";n.style.marginTop="8px";n.textContent=r.note;c.append(n)}
+  const ct=document.createElement("div");ct.style.marginTop="8px";ct.append("📞 ",contactEl(r.contact));c.append(ct);
+  if(uid&&r.authorId===uid){
+   if(dtOf(r)<Date.now()-36e5){const pn=document.createElement("div");pn.className="sm wa";pn.style.marginTop="8px";const left=Math.max(0,Math.ceil((dtOf(r)+3*864e5-Date.now())/864e5));pn.textContent=`Поездка прошла · объявление удалится через ${left} дн.`;c.append(pn)}
+   const e2=document.createElement("button");e2.className="edt";e2.textContent="Изменить";e2.onclick=()=>startEdit(r);
+   const x=document.createElement("button");x.className="del";x.textContent="Удалить";
+   x.onclick=async()=>{if(!confirm("Удалить объявление?"))return;try{await db.collection("rides").doc(r.id).delete()}catch(e){alert("Не удалось удалить")}};
+   const bw=document.createElement("div");bw.style.cssText="display:flex;gap:8px";bw.append(e2,x);c.append(bw)}
+  box.append(c);
+ });
+}
+function startEdit(r){editId=r.id;$("af").value=r.from;$("at").value=r.to;$("ad").value=r.date;$("atm").value=r.time;$("as").value=r.seats;$("al").value=r.luggage;$("ap").value=r.price||"";$("ac").value=r.contact;$("an").value=r.note||"";$("an0").value=r.name||"";$("cmk").value=r.carMake||"";$("cmd").value=r.carModel||"";$("ccl").value=r.carColor||"";$("pub").textContent="Сохранить изменения";$("rform").hidden=false;$("rform").scrollIntoView({behavior:"smooth"})}
+$("rf").onchange=$("rt").onchange=renderRides;
+$("addBtn").onclick=()=>{$("rform").hidden=!$("rform").hidden;if($("rform").hidden){editId=null;$("pub").textContent="Опубликовать"}$("ad").min=new Date().toISOString().slice(0,10)};
+$("pub").onclick=async()=>{
+ const g=id=>$(id).value.trim();
+ const e=$("rerr");e.hidden=true;
+ const o={from:g("af"),to:g("at"),date:g("ad"),time:g("atm"),seats:g("as"),luggage:g("al"),price:g("ap"),contact:g("ac"),note:g("an"),name:g("an0"),carMake:g("cmk"),carModel:g("cmd"),carColor:g("ccl"),authorId:uid||"",created:Date.now()};
+ if(!o.from||!o.to||!o.date||!o.time||!o.contact||!o.name||!o.carMake){e.textContent="Заполни имя, марку авто, откуда, куда, дату, время и контакт.";e.hidden=false;return}
+ if(dtOf(o)<Date.now()){e.textContent="Время выезда уже прошло.";e.hidden=false;return}
+ $("pub").disabled=true;
+ try{if(editId){delete o.created;delete o.authorId;await db.collection("rides").doc(editId).update(o);editId=null;$("pub").textContent="Опубликовать";}else await db.collection("rides").add(o);["at","ap","ac","an"].forEach(i=>$(i).value="");$("rform").hidden=true;}
+ catch(err){e.textContent="Не удалось опубликовать. Возможно, у тебя нет прав на запись.";e.hidden=false}
+ $("pub").disabled=false;
+};
+/* ---- Локальная версия объявлений (хранятся только в этом браузере) ---- */
+const LS="rides_v1",subs=[];
+const lsRead=()=>{try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}};
+const lsWrite=o=>{try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
+function emit(){const o=lsRead();const docs=Object.keys(o).map(id=>({id,data:()=>o[id]}));subs.forEach(cb=>cb({docs}))}
+const localDb={collection(){return{
+ onSnapshot(cb){subs.push(cb);emit();return()=>{}},
+ add(d){const o=lsRead();o["r"+Date.now()+Math.random().toString(36).slice(2,6)]=d;lsWrite(o);emit();return Promise.resolve()},
+ doc(id){return{
+  update(d){const o=lsRead();if(o[id])Object.assign(o[id],d);lsWrite(o);emit();return Promise.resolve()},
+  delete(){const o=lsRead();delete o[id];lsWrite(o);emit();return Promise.resolve()}}}
+}}};
+uid="local";db=localDb;
+db.collection("rides").onSnapshot(s=>{
+ loaded=true;rides=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+ rides.filter(r=>dtOf(r)+3*864e5<Date.now()).forEach(r=>db.collection("rides").doc(r.id).delete());
+ rides=rides.filter(r=>!(dtOf(r)+3*864e5<Date.now()));
+ $("rmsg").hidden=true;$("addBtn").hidden=false;fillRideSel();renderRides();
+});
+
+</script>
+</body>
+</html>
